@@ -1,8 +1,12 @@
-def login(password):
-    # Aceasta este o vulnerabilitate: parola e scrisă direct în cod
-    if password == "parola_secreta_123":
-        print("Acces permis!")
-    else:
-        print("Acces respins!")
+from flask import Flask, request
 
-login("test")
+app = Flask(__name__)
+
+@app.route('/greet')
+def greet():
+    name = request.args.get('name')
+    # Aceasta este o vulnerabilitate XSS (Cross-Site Scripting)
+    return "<h1>Hello %s</h1>" % name 
+
+if __name__ == "__main__":
+    app.run()
