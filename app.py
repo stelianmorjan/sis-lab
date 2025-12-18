@@ -6,7 +6,7 @@ app = Flask(__name__)
 def greet():
     name = request.args.get('name')
     # Aceasta este o vulnerabilitate XSS (Cross-Site Scripting)
-    return "<h1>Hello %s</h1>" % name 
+    return "<h1>Hell o %s</h1>" % name 
 
 if __name__ == "__main__":
     app.run()
